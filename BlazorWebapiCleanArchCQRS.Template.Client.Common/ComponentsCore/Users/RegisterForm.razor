@@ -1,0 +1,61 @@
+@namespace AppComponentLibrary.Components
+@using BlazorWebapiCleanArchCQRS.Template.Shared.DTOs.AuthDTOs
+@using Microsoft.AspNetCore.Components.Forms
+
+
+  <EditForm Model="RegisterDTO" OnValidSubmit="Submit">
+        <DataAnnotationsValidator></DataAnnotationsValidator>
+        <RadzenCard>
+
+            <Stack Gap="1.5rem">
+                <Stack>
+                    <Label Class="rz-text-h5" style=@($"color:{Colors.Primary}")>@lang.Keys["Register"]</Label>
+
+                </Stack>
+                <Stack>
+                <Stack>
+                    <TextBox @bind-Value=RegisterDTO.Email Title="@lang.Keys["Email"]" For="() => RegisterDTO.Email"></TextBox>
+                </Stack>
+                <Stack>
+                    <TextBox @bind-Value=RegisterDTO.Password Type="password" Title="@lang.Keys["Password"]" For="() => RegisterDTO.Password"></TextBox>
+                </Stack>
+             
+                <Stack>
+                    <TextBox @bind-Value=RegisterDTO.PasswordConfirmation Type="password" Title="@lang.Keys["Confirm Password"]" For="() => RegisterDTO.PasswordConfirmation"></TextBox>
+                </Stack>
+             
+            
+                </Stack>
+                <Stack>
+
+                    <Stack Orientation="Orientation.Horizontal" Gap="0.5rem" JustifyContent="JustifyContent.End">
+
+                        <Button Variant="Variant.Filled" Class="rz-w-100" ButtonStyle=@ButtonStyle.Primary Type="submit">@lang.Keys["Register"]</Button>
+
+                    </Stack>
+                </Stack>
+            </Stack>
+
+
+
+
+
+
+        </RadzenCard>
+    </EditForm>
+
+
+@code{
+    [Parameter]
+    public RegisterDTO RegisterDTO { get; set; } = new RegisterDTO();
+
+
+    [Parameter]
+    public EventCallback<RegisterDTO> SubmitEvent { get; set; }
+
+
+    async Task Submit()
+    {
+        await SubmitEvent.InvokeAsync(RegisterDTO);
+    }
+}

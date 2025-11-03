@@ -1,0 +1,46 @@
+﻿@namespace AppComponentLibrary.Components
+@using System.Globalization
+@using System.Linq.Expressions
+
+<div>
+
+    <ValidationMessage2 For="For"></ValidationMessage2>
+    <Label>@Title</Label>
+    <FormField>
+
+        <RadzenTextArea style="outline:none "
+                       Disabled=Disabled
+                       ReadOnly=ReadOnly
+                       Change="OnChange"
+                       @bind-Value=@Value />
+    </FormField>
+</div>
+
+@code {
+    private CultureInfo Culture => appService.Culture;
+
+    [Parameter]
+    public string? Value { get; set; }
+
+    [Parameter]
+    public EventCallback<string?> ValueChanged { get; set; }
+
+    [Parameter]
+    public Expression<Func<string?>>? For { get; set; }
+
+    [Parameter]
+    public bool Disabled { get; set; }
+
+    [Parameter]
+    public bool ReadOnly { get; set; }
+
+    [Parameter]
+    public string Title { get; set; } = "Title";
+
+
+
+    async Task OnChange()
+    {
+        await ValueChanged.InvokeAsync(Value);
+    }
+}

@@ -1,0 +1,15 @@
+@namespace AppComponentLibrary.Components
+
+<RadzenLabel Class="Class" Style="@Style">@ChildContent</RadzenLabel>
+
+
+@code{
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    [Parameter]
+    public string? Style { get; set; }
+
+    [Parameter]
+    public string? Class { get; set; }
+}

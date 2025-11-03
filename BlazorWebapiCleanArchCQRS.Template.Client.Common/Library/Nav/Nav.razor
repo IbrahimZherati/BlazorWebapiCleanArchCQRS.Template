@@ -1,0 +1,35 @@
+﻿@namespace AppComponentLibrary.Components
+<style>
+
+    .iconColor .rz-navigation-item-link img {
+        filter: invert(47%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(95%) contrast(90%);
+    }
+
+</style>
+
+<div class="iconColor">
+
+<RadzenPanelMenuItem Disabled=@Disabled Text="@Text" Image=@Image Path="@Path" Icon="@Icon">
+    @ChildContent
+</RadzenPanelMenuItem>
+</div>
+
+@code {
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    [Parameter]
+    public string Text { get; set; } = "Title";
+
+    [Parameter]
+    public string? Path { get; set; }
+
+    [Parameter]
+    public string? Icon { get; set; }   
+
+    [Parameter]
+    public string? Image { get; set; }
+
+    [Parameter]
+    public bool Disabled { get; set; }
+}

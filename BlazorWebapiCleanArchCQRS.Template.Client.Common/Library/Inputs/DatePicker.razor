@@ -1,0 +1,48 @@
+﻿@namespace AppComponentLibrary.Components
+@using System.Globalization
+@using System.Linq.Expressions
+
+<div>
+    <ValidationMessage2 For="For"></ValidationMessage2>
+   
+        <Label>@Title</Label>
+    <FormField>
+    <RadzenDatePicker Culture="@Culture"
+                    
+                      style="outline:none"
+                      DateFormat="yyyy/MM/dd"
+                      Disabled=Disabled
+                      ReadOnly=ReadOnly
+                      Change="OnChange"
+                      @bind-Value=@Date />
+    </FormField>
+</div>
+
+@code {
+    private CultureInfo Culture => appService.Culture;
+
+    [Parameter]
+    public DateTime? Date { get; set; } = DateTime.Now;
+
+    [Parameter]
+    public EventCallback<DateTime?> DateChanged { get; set; }
+
+    [Parameter]
+    public Expression<Func<DateTime?>>? For { get; set; }
+
+    [Parameter]
+    public bool Disabled { get; set; }
+
+    [Parameter]
+    public bool ReadOnly { get; set; }
+
+    [Parameter]
+    public string Title { get; set; } = "Title";
+
+ 
+
+    async Task OnChange()
+    {
+        await DateChanged.InvokeAsync(Date);
+    }
+}

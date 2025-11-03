@@ -1,0 +1,19 @@
+﻿@namespace AppComponentLibrary.Components
+
+
+
+<RadzenColumn class="rz-col-12" Size=@DefaultSize SizeMd=@Md>
+    @ChildContent
+</RadzenColumn>
+
+
+@code{
+    [Parameter]
+    public RenderFragment ChildContent { get; set; }
+
+    [Parameter]
+    public int DefaultSize { get; set; } = 12;
+
+    [Parameter]
+    public int Md { get; set; } = 12;
+}

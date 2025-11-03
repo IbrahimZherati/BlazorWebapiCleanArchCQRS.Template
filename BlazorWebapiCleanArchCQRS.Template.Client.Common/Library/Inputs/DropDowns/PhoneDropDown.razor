@@ -1,0 +1,74 @@
+﻿@namespace AppComponentLibrary.Components
+@using System.Linq.Expressions
+@inject IGetCountryJson getCountryJson
+<div>
+
+<ValidationMessage2 For="For"></ValidationMessage2>
+<Stack Gap="0.5rem">
+    <Label>@Title</Label>
+    <Stack Orientation="Orientation.Horizontal" Gap="0px">
+    <RadzenTextBox @bind-Value="PhoneNumber"
+                   Change="OnChange"
+                   Style="flex: 1 1 auto;outline:none" />
+
+    <RadzenDropDown @bind-Value="SelectedCountry"
+                    Data="@Countries"
+                    TValue="string"
+                    TextProperty="Name"
+                    ValueProperty="DialCode"
+                    Style="width: 140px;outline:none"
+                    Placeholder="Country"
+                    AllowFiltering="true"
+                    Change="OnChange">
+        <Template Context="country">
+            <div style="display:flex; align-items:center;">
+                <img src="@country.Flag" style="width:18px; height:12px; margin-right:6px;" />
+                <span>@country.DialCode</span>
+            </div>
+        </Template>
+    </RadzenDropDown>
+    </Stack>
+
+
+</Stack>
+</div>
+
+
+@code {
+
+    [Parameter]
+    public string? Phone { get; set; }
+
+    [Parameter]
+    public EventCallback<string?> PhoneChanged { get; set; }
+
+    [Parameter]
+    public Expression<Func<string?>>? For { get; set; }
+
+    [Parameter]
+    public string Title { get; set; } = "Title";
+
+    public class CountryPhoneOption
+    {
+        public string? Name { get; set; }
+        public string? Code { get; set; }       // ISO2 code
+        public string? DialCode { get; set; }
+        public string? Flag { get; set; }       // Full flag URL
+    }
+
+    List<CountryPhoneOption> Countries = new();
+    string SelectedCountry = "";
+    string PhoneNumber = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        Countries = await getCountryJson.Get();
+        SelectedCountry = Countries!.FirstOrDefault(c => c.Code == "SY")!.DialCode!; // Default to Syria
+    }
+
+    async Task OnChange()
+    { 
+        Phone = $"{SelectedCountry}{PhoneNumber}";
+        await PhoneChanged.InvokeAsync(Phone);
+    }
+}

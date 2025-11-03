@@ -1,0 +1,24 @@
+﻿@namespace AppComponentLibrary.Components
+
+
+
+<RadzenRow class="@Class" JustifyContent=@JustifyContent AlignItems=@AlignItems Style=@($"gap:{Gap}")>
+    @ChildContent
+</RadzenRow>
+
+@code{
+    [Parameter]
+    public RenderFragment ChildContent { get; set; }
+
+    [Parameter]
+    public JustifyContent JustifyContent { get; set; } 
+
+    [Parameter]
+    public AlignItems AlignItems { get; set; }
+
+    [Parameter]
+    public string Class { get; set; } = "";
+
+    [Parameter]
+    public string? Gap { get; set; }
+}

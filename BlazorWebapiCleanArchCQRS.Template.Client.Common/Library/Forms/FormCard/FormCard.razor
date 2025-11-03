@@ -1,0 +1,62 @@
+﻿@namespace AppComponentLibrary.Components
+@using Microsoft.AspNetCore.Components.Forms
+
+
+
+    <EditForm Model="Model" OnValidSubmit="SubmitEvent">
+        <DataAnnotationsValidator></DataAnnotationsValidator>
+        <RadzenCard>
+
+            <Stack Gap="1.5rem">
+                <Stack>
+                    <Label Class="rz-text-h5" style=@($"color:{Color}")>@Title</Label>
+
+                </Stack>
+                <Stack>
+                    @ChildContent
+                </Stack>
+                <Stack>
+
+                    <Stack Orientation="Orientation.Horizontal" Gap="0.5rem" JustifyContent="JustifyContent.End">
+
+                        <Button ButtonStyle=@ButtonStyle.Danger>@CancelText</Button>
+                        <Button ButtonStyle=@ButtonStyle.Primary Type="submit">@SubmitText</Button>
+
+                    </Stack>
+                </Stack>
+            </Stack>
+
+
+
+
+
+
+        </RadzenCard>
+    </EditForm>
+
+
+@code {
+    [Parameter]
+    public object Model { get; set; } = new object();
+
+    [Parameter]
+    public string Title { get; set; } = "Title";
+
+    [Parameter]
+    public string Color { get; set; } = Colors.Primary;
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    [Parameter]
+    public string SubmitText { get; set; } = "Submit";
+
+    [Parameter]
+    public string CancelText { get; set; } = "Cancel";
+
+    [Parameter]
+    public EventCallback SubmitEvent { get; set; }
+
+   
+
+}

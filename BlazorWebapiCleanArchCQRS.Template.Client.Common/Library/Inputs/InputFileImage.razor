@@ -1,0 +1,37 @@
+﻿@namespace AppComponentLibrary.Components
+@using System.Linq.Expressions
+
+<div>
+<ValidationMessage2 For="For"></ValidationMessage2>
+<Stack Gap="0.5rem">
+    
+
+   
+        <Label>@Title</Label>
+ 
+        <ImageView Image="Image"></ImageView>
+
+        <FileInput Change="OnChange" @bind-File="Image"></FileInput>
+    
+</Stack>
+
+</div>
+
+@code {
+    [Parameter]
+    public byte[]? Image { get; set; }
+
+    [Parameter]
+    public EventCallback<byte[]?> ImageChanged { get; set; }
+
+    [Parameter]
+    public Expression<Func<byte[]?>>? For { get; set; }
+
+    [Parameter]
+    public string Title { get; set; } = "Title";
+
+    async Task OnChange()
+    {
+        await ImageChanged.InvokeAsync(Image);
+    }
+}

@@ -1,0 +1,36 @@
+﻿@namespace AppComponentLibrary.Components
+@ChildContent
+
+
+@code {
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    [Parameter]
+    public string? TargetId { get; set; }
+
+    [Parameter]
+    public EventCallback AfterRender { get; set; }
+
+    protected override  async void  OnAfterRender(bool firstRender)
+    {
+        if(firstRender)
+        {
+            await Js.InvokeVoidAsync("Observer.scrollFirst", DotNetObjectReference.Create(this), TargetId, "AfterR");
+            await Js.InvokeVoidAsync("Observer.init", DotNetObjectReference.Create(this), TargetId, "AfterR");
+            this.StateHasChanged();
+        }
+       
+
+
+    }
+
+    [JSInvokable]
+    public async Task AfterR()
+    {
+        await AfterRender.InvokeAsync();
+        await Js.InvokeVoidAsync("Observer.init", DotNetObjectReference.Create(this), TargetId, "AfterR");
+
+        this.StateHasChanged();
+    }
+}

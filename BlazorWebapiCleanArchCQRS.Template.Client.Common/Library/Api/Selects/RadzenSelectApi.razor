@@ -1,0 +1,137 @@
+﻿@namespace AppComponentLibrary.Components
+@using System.ComponentModel.DataAnnotations
+@using System.Linq.Expressions
+@using BlazorWebapiCleanArchCQRS.Template.Application.DTOs.Shared
+
+
+
+
+@typeparam TValueBind
+@typeparam TValue
+
+
+
+<div>
+
+<ValidationMessage2 For="For"></ValidationMessage2>
+<Stack Gap="0.5rem">
+    <Label>@Title</Label>
+    <RadzenDropDownDataGrid Change="Change" Style="outline:none" @bind-Value="Value" PageSize="PageSize" ColumnWidth="100%" AllowSorting="false" PagerAlwaysVisible="true" Count="Count" Data="Values" AllowFiltering="true" ValueProperty="@ValueProperty" TextProperty="@TextProperty" LoadData="@OnLoad">
+    </RadzenDropDownDataGrid>
+</Stack>
+</div>
+
+@code {
+
+    [Parameter]
+    public TValueBind? Value { get; set; }
+
+
+
+    [Parameter]
+    public Expression<Func<TValueBind?>>? For { get; set; }
+
+
+    [Parameter]
+    public EventCallback<TValueBind> ValueChanged { get; set; }
+
+    [Parameter]
+    public EventCallback OnChange { get; set; }
+
+    [Parameter, Required]
+    public string? ApiNumber { get; set; }
+
+    [Parameter, Required]
+    public string? ApiData { get; set; }
+
+    public List<TValue> Values { get; set; } = new List<TValue>();
+
+    [Parameter]
+    public string? Title { get; set; } = "Title";
+
+    [Parameter, Required]
+    public string? ValueProperty { get; set; }
+
+    [Parameter, Required]
+    public string? TextProperty { get; set; }
+
+
+    [Parameter]
+    public bool IsRequired { get; set; }
+
+    public int Count { get; set; }
+
+    [Parameter]
+    public bool DisableTitle { get; set; }
+
+    [Parameter]
+    public int PageSize { get; set; } = Option.selectPageSize;
+
+    public bool isFirstLoad { get; set; } = true;
+
+    [Parameter]
+    public string? ApiOption { get; set; }
+
+    [Parameter]
+    public IDataGetService<TValue> DataTableService { get; set; } = null!;
+
+    protected async override Task OnInitializedAsync()
+    {
+        Skip = 0;
+        Take = pageSize;
+        await Load();
+      
+        this.StateHasChanged();
+    }
+
+
+    int Skip;
+    int Take;
+    string? Filter;
+    string? Sort;
+    int pageSize = Option.selectPageSize;
+
+    // take
+   
+
+    async void OnLoad(LoadDataArgs args)
+    {
+        Skip = args.Skip!.Value;
+        Take = args.Top!.Value;
+        Filter = args.Filter;
+        Sort = args.OrderBy;
+        await Load();
+        this.StateHasChanged();
+    }
+
+    async Task Load()
+    {
+
+        var Request = new DataRequest
+        {
+            Filter = Filter,
+            Sort = Sort,
+            Skip = Skip,
+            Take = Take,
+        };
+
+
+        var result = await DataTableService.GetData(Request);
+
+        if (result.IsSuccess && result.Value != null && result.Value.Data != null)
+        {
+            Values = result.Value.Data;
+            Count = result.Value.Count;
+        }
+
+        this.StateHasChanged();
+    }
+
+    async Task Change()
+    {
+        await ValueChanged.InvokeAsync(Value);
+        await OnChange.InvokeAsync();
+    }
+
+
+}

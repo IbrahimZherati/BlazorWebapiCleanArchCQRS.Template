@@ -1,0 +1,16 @@
+@namespace AppComponentLibrary.Components
+@using BlazorWebapiCleanArchCQRS.Template.Client.Common.Services.Auth
+@using BlazorWebapiCleanArchCQRS.Template.Shared.DTOs.AuthDTOs
+@inject IdentityAuthenticationStateProvider authStateProvider
+
+<RegisterForm SubmitEvent="Submit"></RegisterForm>
+
+
+
+@code{
+    async Task Submit(RegisterDTO registerDTO)
+    {
+        await authStateProvider.Register(registerDTO);
+        _nav.NavigateTo("/");
+    }
+}

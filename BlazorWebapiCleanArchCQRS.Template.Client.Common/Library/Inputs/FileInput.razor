@@ -1,0 +1,55 @@
+﻿@namespace AppComponentLibrary.Components
+@using System.Linq.Expressions
+
+<RadzenUpload ChooseText="Choose" Multiple="true" Change=@OnChange Style="width: 100%"
+              InputAttributes="@(new Dictionary<string,object>{ { "aria-label", "select file" }})" />
+
+@code {
+    [Parameter]
+    public byte[]? File { get; set; }
+
+    [Parameter]
+    public EventCallback<byte[]?> FileChanged { get; set; }
+
+    [Parameter]
+    public EventCallback Change { get; set; }
+
+
+    string fileName;
+    long? fileSize;
+
+    async Task OnChange(UploadChangeEventArgs args)
+    {
+
+        foreach (var file in args.Files)
+        {
+
+
+            try
+            {
+                long maxFileSize = 10 * 1024 * 1024;
+                // read file
+                byte[] buffer = new byte[file.Size];
+                using (var stream = file.OpenReadStream(maxFileSize))
+                {
+                    await stream.ReadAsync(buffer);
+                    File = buffer;
+                    await FileChanged.InvokeAsync(File);
+                    await Change.InvokeAsync();
+                }
+
+            }
+            catch (Exception ex)
+            {
+               
+            }
+        }
+    }
+    void OnError(UploadErrorEventArgs args, string name)
+    {
+
+    }
+
+ 
+
+}

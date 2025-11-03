@@ -1,0 +1,11 @@
+@namespace AppComponentLibrary.Components
+
+<Nav Icon="home" Path="/" Text="@lang.Keys["Login"]"></Nav>
+
+
+@code{
+    protected override void OnInitialized()
+    {
+        lang.InitLocalizedComponent(this);
+    }
+}

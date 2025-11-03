@@ -1,0 +1,18 @@
+﻿@namespace AppComponentLibrary.Components
+
+
+<RadzenFormField  class="rz-w-100 ">
+    @ChildContent
+</RadzenFormField>
+
+
+@code {
+    [Parameter]
+    public RenderFragment ChildContent { get; set; }
+
+    [Parameter]
+    public Variant Variant { get; set; } = Variant.Filled;
+
+    [Parameter]
+    public string Title { get; set; } = "Title";
+}

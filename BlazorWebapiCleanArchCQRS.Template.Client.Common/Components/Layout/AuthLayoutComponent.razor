@@ -1,0 +1,16 @@
+@namespace AppComponentLibrary.Components
+
+
+
+<Row Class="rz-vh-75" JustifyContent="JustifyContent.Center" AlignItems="AlignItems.Center">
+    <Col Md="6">
+    @ChildContent
+    </Col>
+</Row>
+
+
+
+@code{
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

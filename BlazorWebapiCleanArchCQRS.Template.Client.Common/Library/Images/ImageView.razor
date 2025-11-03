@@ -1,0 +1,35 @@
+﻿@namespace AppComponentLibrary.Components
+
+
+
+
+<div class="rz-overflow-hidden rz-border-radius-2" style="height: 200px; position: relative; background-color: rgba(0, 0, 0, 0.1);">
+    <div class=" rz-display-flex rz-justify-content-center rz-align-items-center" style="height: 100%; width: 100%; position: absolute; top: 0; left: 0;">
+        @if (base64EncodedImageData != null)
+        {
+            <div class="rounded-t-md" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('data:image;base64,@base64EncodedImageData'); background-size: cover; background-position: center; filter: blur(20px);"></div>
+            <div class="rounded-t-md" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.3); z-index: 1;"></div>
+            <RadzenImage Style="height:200px;display:block;z-index:1" Path="@($"data:image;base64,{base64EncodedImageData}")" AlternateText="base64 image" />
+        }
+        else
+        {
+            <RadzenImage Path="SVG/image.svg" Style="width: 10rem;" AlternateText="community" />
+        }
+    </div>
+</div>
+
+@code {
+    static string? base64EncodedImageData;
+
+    [Parameter]
+    public byte[]? Image { get; set; }
+
+   
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Image != null)
+            base64EncodedImageData = Convert.ToBase64String(Image);
+
+    }
+}

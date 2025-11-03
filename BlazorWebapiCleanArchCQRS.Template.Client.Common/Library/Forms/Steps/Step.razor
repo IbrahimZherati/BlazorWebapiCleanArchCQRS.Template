@@ -1,0 +1,49 @@
+﻿@namespace AppComponentLibrary.Components
+@using Microsoft.AspNetCore.Components.Forms
+@using Radzen
+<style>
+    .hidden
+    {
+        visibility:hidden
+    }
+</style>
+
+<div class="step-multi-form rz-w-100">
+    <div class="step-multi-form-h hidden">
+        <EditForm OnValidSubmit="Submit" Model="Model">
+            <DataAnnotationsValidator></DataAnnotationsValidator>
+      
+            @ChildContent
+        </EditForm>
+    </div>
+  
+</div>
+
+@code {
+
+    [Parameter]
+    public RenderFragment ChildContent { get; set; }
+
+    [CascadingParameter]
+    public StepsForm StepsForm { get; set; }
+
+    [Parameter]
+    public object? Model { get; set; } = new object();
+
+    [Parameter]
+    public string Title { get; set; } = "";
+
+    async Task Submit()
+    {
+
+        if (StepsForm.CurrentPage < StepsForm.Count)
+        {
+            StepsForm.CurrentPage++;
+        }
+        else
+        {
+           await StepsForm.SubmitmentEvent.InvokeAsync();
+        }
+    }
+
+}

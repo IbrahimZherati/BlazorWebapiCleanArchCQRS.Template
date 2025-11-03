@@ -1,0 +1,16 @@
+﻿@namespace AppComponentLibrary.Components
+
+<FormCard Model="Model" SubmitEvent="SubmitEvent" Color="@Colors.Primary" SubmitText="Edit" CancelText="Cancel">
+    @ChildContent
+</FormCard>
+
+@code {
+    [Parameter]
+    public object Model { get; set; } = new object();
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    [Parameter]
+    public EventCallback SubmitEvent { get; set; }
+}

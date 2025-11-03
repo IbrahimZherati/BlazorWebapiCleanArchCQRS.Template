@@ -1,0 +1,89 @@
+@namespace AppComponentLibrary.Components
+@using BlazorWebapiCleanArchCQRS.Template.Client.Common.Services.Api.Auth.Interfaces
+@using BlazorWebapiCleanArchCQRS.Template.Client.Common.Services.Auth
+@inject IAuthApi authApi
+@inject IdentityAuthenticationStateProvider authStateProvider
+@inject AppService appService
+
+
+<style>
+    body{
+        direction:@appService.direction
+    }
+</style>
+
+<HeadContent>
+    <RadzenTheme Theme="material" />
+</HeadContent>
+
+
+
+
+<RadzenLayout>
+
+    <RadzenHeader>
+        <RadzenRow JustifyContent="JustifyContent.SpaceBetween">
+            <Stack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0">
+                <RadzenSidebarToggle Click="@(() => sidebarExpanded = !sidebarExpanded)" />
+                <RadzenLabel Text="@lang.Keys["Brand"]" />
+            </Stack>
+
+         
+            <Stack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0">
+
+                <Button Variant="Variant.Text" OnClick=ChangeLangauge Class="rz-px-4 rz-color-white">@appService.lang</Button>
+                <Button Variant="Variant.Text" OnClick=Logout Class="rz-px-4 rz-color-white">@lang.Keys["Logout"]</Button>
+            </Stack>
+
+
+        </RadzenRow>
+
+    </RadzenHeader>
+
+    <RadzenSidebar @bind-Expanded="@sidebarExpanded">
+
+        <RadzenPanelMenu>
+            @Navigation
+     
+        </RadzenPanelMenu>
+
+    </RadzenSidebar>
+
+    <RadzenBody>
+        <div class="rz-p-4">
+            @Content
+        </div>
+    </RadzenBody>
+
+
+</RadzenLayout>
+
+@code {
+    [Parameter]
+    public RenderFragment? Content { get; set; }
+
+    [Parameter]
+    public RenderFragment? Navigation { get; set; }
+
+    bool sidebarExpanded = true;
+
+
+    async Task Logout()
+    {
+        await authStateProvider.Logout();
+    }
+
+
+    async Task ChangeLangauge()
+    {
+
+        await appService.ChangeLangauge();
+        _nav.NavigateTo(_nav.Uri, forceLoad: true);
+    }
+
+ 
+
+
+}
+
+<RadzenComponents />

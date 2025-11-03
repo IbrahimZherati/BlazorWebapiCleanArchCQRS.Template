@@ -1,0 +1,55 @@
+﻿@namespace AppComponentLibrary.Components
+@using System.Globalization
+@using System.Linq.Expressions
+@typeparam TValue
+
+<style>
+    .valid.modified:not([type=checkbox]) {
+        outline: none
+    }
+</style>
+<div>
+
+    <ValidationMessage2 For="For"></ValidationMessage2>
+    <Label>@Title</Label>
+    <FormField>
+
+        <RadzenNumeric  TValue="TValue" 
+                       style="outline:none !important"
+                       Disabled=Disabled
+                       ReadOnly=ReadOnly
+                       Change="OnChange"
+                       Culture="@Culture"
+                       @bind-Value=@Value />
+    </FormField>
+</div>
+
+@code {
+    private CultureInfo Culture => appService.Culture;
+
+    [Parameter]
+    public TValue? Value { get; set; }
+
+    [Parameter]
+    public EventCallback<TValue?> ValueChanged { get; set; }
+
+    [Parameter]
+    public Expression<Func<TValue?>>? For { get; set; }
+
+    [Parameter]
+    public bool Disabled { get; set; }
+
+    [Parameter]
+    public bool ReadOnly { get; set; }
+
+    [Parameter]
+    public string Title { get; set; } = "Title";
+
+
+
+    async Task OnChange(TValue? value)
+    {
+
+        await ValueChanged.InvokeAsync(Value);
+    }
+}

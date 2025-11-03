@@ -1,0 +1,97 @@
+﻿@namespace AppComponentLibrary.Components
+@using System.ComponentModel
+@using System.Linq.Expressions
+@typeparam TValue
+<div>
+
+<ValidationMessage2 For="For"></ValidationMessage2>
+<Stack Gap="0.5rem">
+    <Label>@Title</Label>
+    <RadzenDropDown @bind-Value="SelectValue"   
+                    Data="@DisplayItems"
+                    TextProperty="Text"
+                    ValueProperty="Value"
+                    Style="width: 100%;outline:none"
+                    TValue="int"
+                    Placeholder="@PlaceHolder"
+                    Change="OnChange"/>
+</Stack>
+
+</div>
+
+@code {
+
+    [Parameter]
+    public TValue Value { get; set; }
+
+    public int SelectValue { get; set; }
+
+    [Parameter]
+    public EventCallback<TValue> ValueChanged { get; set; }
+
+    [Parameter]
+    public Type EnumType { get; set; }
+
+    public Array EnumData { get; set; }
+
+    [Parameter]
+    public string PlaceHolder { get; set; } = "Select Item";
+
+    [Parameter]
+    public string Title { get; set; } = "Title";
+
+    [Parameter]
+    public Expression<Func<TValue?>>? For { get; set; }
+
+
+    private List<DisplayItem> DisplayItems { get; set; } = new();
+
+    protected override void OnParametersSet()
+    {
+        EnumData = Enum.GetValues(EnumType);
+        if (EnumData != null)
+        {
+            DisplayItems = new List<DisplayItem>();
+            foreach (var item in EnumData)
+            {
+                DisplayItems.Add(new DisplayItem
+                {
+                    Text = item.ToString(),
+                    Value = (int)item
+                });
+            }
+        }
+
+    }
+
+    private async Task OnChange(object value)
+    {
+      
+            SelectValue = (int)value;
+            if (Value.GetType() == typeof(bool))
+            {
+                if (SelectValue == 1)
+                {
+                    Value = (TValue)(object)true;
+                }
+                else
+                {
+                    Value = (TValue)(object)false;
+
+                }
+            }
+            else
+            {
+             Value = (TValue)Enum.ToObject(typeof(TValue), value);
+           }
+            await ValueChanged.InvokeAsync(Value);
+            this.StateHasChanged();
+    }
+
+    private class DisplayItem
+    {
+        public string Text { get; set; }
+        public int Value { get; set; }
+    }
+
+}

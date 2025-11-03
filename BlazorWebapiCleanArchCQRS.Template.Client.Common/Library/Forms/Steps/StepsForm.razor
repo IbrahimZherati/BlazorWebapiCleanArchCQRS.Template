@@ -1,0 +1,159 @@
+﻿@namespace AppComponentLibrary.Components
+@using BlazorWebapiCleanArchCQRS.Template.Shared.Enum
+@using Microsoft.JSInterop
+@using Radzen
+
+
+<RadzenCard id="stepsform" class="stepsform rz-overflow-hidden">
+    <Stack Gap="1.5rem">
+        <Stack> 
+            <Label class="rz-text-h5" style=@($"color:{Color}")>@Title</Label>
+
+        </Stack>
+        <Stack Gap="1.5rem">
+            <Stack Style="@($"color:{Colors.White}")" Orientation="Orientation.Horizontal" Gap="20px" AlignItems=@AlignItems.Center JustifyContent="JustifyContent.Center">
+                @for(int i = 1;i<=Count;i++)
+                {
+                    string colorCell = i <= CurrentPage ? Colors.Primary : Colors.Base500;
+                    string colorDividor = i + 1 <= CurrentPage ? Colors.Primary : Colors.Base500;
+                    string styleCell = $"background:{colorCell}";
+                    string styleDividor = $"background:{colorDividor}";
+                    if(i == Count)
+                    {
+                        <div style="@styleCell" class="cell-number" >@i</div>
+                    }
+                    else
+                    {
+                        <div style="@styleCell" class="cell-number" >@i</div>
+                        <div style="@styleDividor" class="cell-dividor"></div>
+                    }
+                }
+            </Stack>
+            @{
+                string marginType = appService.lang == Lang.EN ? "margin-left" : "margin-right";
+            <Stack Orientation="Orientation.Horizontal" Class="steps-container" Style="@($"width:{Count}00%;{marginType}:-{CurrentPage-1}00%")" Gap="0px">
+                    <CascadingValue Value="this">
+                        @ChildContent
+                    </CascadingValue>
+            </Stack>
+            }
+        </Stack>
+        <Stack>
+
+            <Stack Orientation="Orientation.Horizontal" Gap="0.5rem" JustifyContent="JustifyContent.End">
+                @if (CurrentPage == 1)
+                {
+                    <Button  OnClick="OnClickClose" ButtonStyle="ButtonStyle.Danger">@Back</Button>
+                }
+                else
+                {
+                    <Button OnClick="PrevEvent" Disabled="@(CurrentPage == 1)">@Prev</Button>
+                }
+                @if (CurrentPage >= Count)
+                {
+                    <Button Disabled="DisableSubmit" Type="submit" OnClick="NextEvent">@Submit</Button>
+                }
+                else
+                {
+                    <Button OnClick="NextEvent" Disabled="@(CurrentPage >= Count)">@Next</Button>
+                }
+            </Stack>
+
+        
+        </Stack>
+    </Stack>
+
+  
+</RadzenCard>
+
+@code {
+    [Parameter] public string Title { get; set; } = "Title";
+    [Parameter] public string Next { get; set; } = "Next";
+    [Parameter] public string Prev { get; set; } = "Previous";
+    [Parameter] public string Submit { get; set; } = "Submit";
+    [Parameter] public string Back { get; set; } = "Back";
+    [Parameter] public int Count { get; set; } = 0;
+    [Parameter] public RenderFragment ChildContent { get; set; }
+    [Parameter] public EventCallback BackEvent { get; set; }
+    [Parameter] public EventCallback SubmitmentEvent { get; set; }
+    [Parameter] public EventCallback OnNextPage { get; set; }
+    [Parameter] public bool Undo { get; set; } = true;
+    [Parameter] public bool DisableSubmit { get; set; }
+
+    [Parameter]
+    public string Color { get; set; } = Colors.Primary;
+
+    public int CurrentPage { get; set; } = 1;
+    public string height { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            height = await Js.InvokeAsync<string>("Move", 1, false);
+            this.StateHasChanged();
+        }
+    }
+
+    async Task NextEvent()
+    {
+        OnNextPage.InvokeAsync();
+        await Js.InvokeVoidAsync("CheckValidationButton", CurrentPage);
+        await Js.InvokeVoidAsync("Move", CurrentPage);
+    }
+
+    async Task PrevEvent()
+    {
+        CurrentPage--;
+        await Js.InvokeVoidAsync("Move", CurrentPage);
+    }
+
+    async Task OnClickClose()
+    {
+        if (Undo)
+        {
+            await Js.InvokeVoidAsync("history.go", -1);
+        }
+        else
+        {
+            await BackEvent.InvokeAsync();
+        }
+    }
+
+    public async Task Change()
+    {
+        this.StateHasChanged();
+    }
+}
+
+
+
+<style>
+    .cell-number{
+       
+        border-radius: 100%;
+        width: 40px;
+        height: 40px;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        transition:all;
+        transition-duration:0.5s;
+    }
+
+    .cell-dividor
+    {
+        
+        padding:1px;
+        flex:1;
+        transition:all;
+        transition-duration: 0.5s;
+    }
+
+    .steps-container
+    {
+        transition: all;
+        transition-duration: 0.5s;
+        
+    }
+</style>

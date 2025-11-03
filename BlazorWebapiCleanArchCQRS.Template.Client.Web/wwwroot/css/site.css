@@ -1,0 +1,24 @@
+﻿
+
+:root {
+    --rz-primary: #1b6ec2 !important; /* Primary color */
+    --rz-secondary: #28a745 !important; /* Secondary color */
+    --rz-info: #17a2b8;
+    --rz-success: #28a745;
+    --rz-danger: #dc3545;
+    --rz-warning: #ffc107;
+
+   
+}
+
+:root {
+    --rz-panel-menu-item-active-color: var(--rz-primary) !important; /* Primary color */
+    --rz-datepicker-calendar-selected-hover-background-color : var(--rz-secondary) !important
+}
+
+.rz-sidebar {
+    background-color: var(--rz-primary);
+    color: white;
+}
+
+

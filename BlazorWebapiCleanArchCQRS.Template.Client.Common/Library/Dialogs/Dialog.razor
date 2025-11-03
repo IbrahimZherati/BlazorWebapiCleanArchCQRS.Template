@@ -1,0 +1,57 @@
+﻿@namespace AppComponentLibrary.Components
+
+@inject DialogService DialogService
+
+
+<Button  ButtonStyle="@ButtonStyle" OnClick=@ShowInlineDialog>Dialog</Button>
+
+
+
+@code {
+    [Parameter]
+    public string TextButton { get; set; } = "Button";
+
+    [Parameter]
+    public ButtonStyle ButtonStyle { get; set; }
+
+    [Parameter]
+    public EventCallback SubmitClick { get; set; }
+
+    [Parameter]
+    public EventCallback CancelClick { get; set; }
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    [Parameter]
+    public string? DialogTitle { get; set; } = "Title";
+
+   
+
+    async Task ShowInlineDialog()
+    {
+        var result = await DialogService.OpenAsync(DialogTitle, ds =>
+        @<Stack Gap="1.5rem">
+                @ChildContent
+                <Stack Orientation="Orientation.Horizontal" Gap="0.5rem" JustifyContent="JustifyContent.End">
+                  
+                    <Button  OnClick="() => DialogCancel(ds)" ButtonStyle="ButtonStyle.Danger">Cancel</Button>
+                    <Button  OnClick="() => DialogSubmit(ds)">Ok</Button>
+                </Stack>
+           
+        </Stack>
+    );
+    }
+
+    async Task DialogCancel(DialogService ds)
+    {
+        ds.Close(false);
+        await CancelClick.InvokeAsync();
+    }
+
+    async Task DialogSubmit(DialogService ds)
+    {
+        ds.Close(true);
+        await SubmitClick.InvokeAsync();
+    }
+}

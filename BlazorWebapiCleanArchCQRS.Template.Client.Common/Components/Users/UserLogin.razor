@@ -1,0 +1,25 @@
+@namespace AppComponentLibrary.Components
+@using BlazorWebapiCleanArchCQRS.Template.Application.DTOs.AuthDTOs
+@using BlazorWebapiCleanArchCQRS.Template.Client.Common.Services.Api.Auth.Interfaces
+@using BlazorWebapiCleanArchCQRS.Template.Client.Common.Services.Auth
+@inject IdentityAuthenticationStateProvider authStateProvider
+
+
+<LoginForm SubmitEvent="Submit"></LoginForm>
+
+@code{
+  
+
+
+    async Task Submit(LoginDTO loginDTO)
+    {
+        try
+        {
+           await authStateProvider.Login(loginDTO);
+           _nav.NavigateTo("/");
+
+        }
+        catch { }
+       
+    }
+}

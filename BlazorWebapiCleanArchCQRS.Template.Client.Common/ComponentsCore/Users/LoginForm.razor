@@ -1,0 +1,68 @@
+@namespace AppComponentLibrary.Components
+@using BlazorWebapiCleanArchCQRS.Template.Application.DTOs.AuthDTOs
+@using Microsoft.AspNetCore.Components.Forms
+
+
+
+  <EditForm Model="LoginDTO" OnValidSubmit="Submit">
+        <DataAnnotationsValidator></DataAnnotationsValidator>
+        <RadzenCard>
+
+            <Stack Gap="1.5rem">
+                <Stack>
+                    <Label Class="rz-text-h5" style=@($"color:{Colors.Primary}")>@lang.Keys["Login"]</Label>
+
+                </Stack>
+                <Stack>
+                <Stack>
+                    <TextBox @bind-Value=LoginDTO.Email Title="@lang.Keys["Email"]" For="() => LoginDTO.Email"></TextBox>
+                </Stack>
+                <Stack>
+                    <TextBox  @bind-Value=LoginDTO.Password Type="password" Title="@lang.Keys["Password"]" For="() => LoginDTO.Password"></TextBox>
+                </Stack>
+                <Stack>
+                    <Switch  @bind-Value=LoginDTO.RememberMe For="() => LoginDTO.RememberMe" Title="@lang.Keys["Remember Me"]"></Switch>
+                </Stack>
+                <Stack>
+                    <Button Class="rz-p-0 rz-background-color-white" Variant=Variant.Text OnClick=GoToRegister Style=@($"color:{Colors.Primary};text-align:start")>@lang.Keys["dont have account make new account"]</Button>
+                </Stack>
+                </Stack>
+                <Stack>
+
+                    <Stack Orientation="Orientation.Horizontal" Gap="0.5rem" JustifyContent="JustifyContent.End">
+
+                        <Button Variant="Variant.Filled" Class="rz-w-100" ButtonStyle=@ButtonStyle.Primary Type="submit">@lang.Keys["Login"]</Button>
+
+                    </Stack>
+                </Stack>
+            </Stack>
+
+
+
+
+
+
+        </RadzenCard>
+    </EditForm>
+
+
+@code{
+    [Parameter]
+    public LoginDTO LoginDTO { get; set; } = new LoginDTO();
+
+
+    [Parameter]
+    public EventCallback<LoginDTO> SubmitEvent { get; set; }
+
+
+    async Task Submit()
+    {
+        await SubmitEvent.InvokeAsync(LoginDTO);
+    }
+
+
+    void GoToRegister()
+    {
+        _nav.NavigateTo("/register");
+    }
+}

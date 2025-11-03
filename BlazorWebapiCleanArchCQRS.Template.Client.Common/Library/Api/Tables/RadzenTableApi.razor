@@ -1,0 +1,112 @@
+﻿@namespace AppComponentLibrary.Components
+@using System.ComponentModel.DataAnnotations
+@using BlazorWebapiCleanArchCQRS.Template.Application.DTOs.Shared
+
+@typeparam TValue
+
+
+@if (!load)
+{
+    <Stack AlignItems="AlignItems.Center" class="rz-m-12" Gap="2rem">
+        <RadzenProgressBarCircular Value="100" ShowValue="false" Mode="ProgressBarMode.Indeterminate" />
+    </Stack>
+}
+else
+{
+    <RadzenDataGrid Responsive="true" Style='@($"{Style};overflow-x: auto")' Striped="true" GroupPanelText="@lang.Keys["Drag a column header here and drop it to group by that column"]" EmptyText="@lang["The Table is Empty"]" AllowColumnResize="true" Data="@Values" AllowSorting="true" AllowPaging="true" AllowFiltering="true" AllowColumnPicking="@(!DisableColumnPeaker)" AllowGrouping="@(!DisableGroub)" Count="@Count" PageSize="@pageSize" LoadData="LoadChange" TItem="TValue" PageSizeOptions="Option.pageSizeOptions" ShowPagingSummary="@(!DisableShowPagerSummry)" PagingSummaryFormat="@lang.Keys[Option.pagingSummaryFormat]?.Replace("<b>", "").Replace("</b>", "")">
+
+
+        <Columns>
+            @ChildContent
+        </Columns>
+
+
+    </RadzenDataGrid>
+}
+
+@code {
+
+
+    [Parameter]
+    public RenderFragment ChildContent { get; set; } = null!;
+
+    [Parameter]
+    public bool DisableGroub { get; set; }
+
+    [Parameter]
+    public bool DisableColumnPeaker { get; set; }
+
+    [Parameter]
+    public bool DisableShowPagerSummry { get; set; }
+
+    [Parameter]
+    public string? Style { get; set; }
+
+    [Parameter]
+    public IDataGetService<TValue> DataTableService { get; set; } = null!;
+
+    public List<TValue> Values { get; set; } = null!;
+
+    int Count;
+    int pageSize = Option.pageSize;
+    int Skip;
+    int Take;
+    string? Filter;
+    string? Sort;
+    public bool load { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        Skip = 0;
+        Take = pageSize;
+        await Load();
+        load = true;
+        this.StateHasChanged();
+    }
+
+    async Task LoadChange(LoadDataArgs args)
+    {
+
+        Skip = args.Skip!.Value;
+        Take = args.Top!.Value;
+        Filter = args.Filter;
+        Sort = args.OrderBy;
+        await Load();
+        this.StateHasChanged();
+    }
+
+    async Task Load()
+    {
+
+        var Request = new DataRequest
+        {
+            Filter = Filter,
+            Sort = Sort,
+            Skip = Skip,
+            Take = Take,
+        };
+
+
+        var result = await DataTableService.GetData(Request);
+
+        if (result.IsSuccess && result.Value != null && result.Value.Data != null)
+        {
+            Values = result.Value.Data;
+            Count = result.Value.Count;
+        }
+
+        this.StateHasChanged();
+    }
+
+    public async Task Reload()
+    {
+        load = false;
+        this.StateHasChanged();
+        await Load();
+        load = true;
+        this.StateHasChanged();
+    }
+
+
+
+}

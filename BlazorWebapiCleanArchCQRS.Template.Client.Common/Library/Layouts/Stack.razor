@@ -1,0 +1,29 @@
+﻿@namespace AppComponentLibrary.Components
+
+
+<RadzenStack Style="@Style" JustifyContent="@JustifyContent" class="@Class" AlignItems="AlignItems" Orientation="@Orientation" Gap="@Gap">
+    @ChildContent
+</RadzenStack>
+
+@code {
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    [Parameter]
+    public JustifyContent JustifyContent { get; set; }
+
+    [Parameter]
+    public AlignItems AlignItems { get; set; }
+
+    [Parameter]
+    public Orientation Orientation { get; set; } = Orientation.Vertical;
+
+    [Parameter]
+    public string? Gap { get; set; }
+
+    [Parameter]
+    public string? Class { get; set; }
+
+    [Parameter]
+    public string? Style { get; set; }
+}

@@ -1,0 +1,29 @@
+﻿@namespace AppComponentLibrary.Components
+@using System.Linq.Expressions
+
+
+
+<div class=" rz-text-align-center">
+    <ValidationMessage2 For="@For"></ValidationMessage2>
+    <RadzenDatePicker  ReadOnly=ReadOnly Change="OnChange" @bind-Value=@Date Inline="true" />
+</div>
+
+@code {
+    [Parameter]
+    public DateTime? Date { get; set; } = DateTime.Now;
+
+    [Parameter]
+    public EventCallback<DateTime?> DateChanged { get; set; }
+
+    [Parameter]
+    public Expression<Func<DateTime?>>? For { get; set; }
+  
+
+    [Parameter]
+    public bool ReadOnly { get; set; }
+
+    async Task OnChange()
+    {
+        await DateChanged.InvokeAsync(Date);
+    }
+}
